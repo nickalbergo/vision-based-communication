@@ -1,0 +1,125 @@
+# Nick Albergo
+# YAML representation of formal grammar, symbols are ordered by LVU in their respective group
+group:
+  Category:
+    - Atomic
+    - Manipulation
+    - Movement
+    - Sensing
+    - Computation
+
+  AtomicNode:
+    - Halt
+    - Help
+    - "Yes"
+    - "No"
+    - SwitchMode
+
+  ManipulationAction:
+    - Handling
+    - Activate
+    - Deactivate
+    
+  MovementAction:
+    - Navigate
+    - Rotate
+    - TCPRotation
+    - TCPMovement
+
+  SensingAction:
+    - Track
+    - Analyze
+
+  ComputationAction:
+    - Execute
+    - SetRegister
+
+  Parameter:
+    - EntityArguments
+    - AuxValueArguments
+    
+  IntrinsicEntity:
+    - Receiver
+    - Sender
+    - HeldR
+    - HeldS
+  Entity:
+    - Tool
+    - Nonfunctional
+    - Joint
+    - DigitalObject
+    - RoboticAgent
+    - Interface
+    - Obstacle 
+    - OrganicAgent
+    - Connector
+    - LightSource
+    - Container
+    - Location 
+    - PowerSource
+    - Portal
+
+  IntrinsicValue:
+    - Nearest
+  ValueType:
+    - IntegerB
+    - IntegerD
+    - String 
+    - IntegerVectorB
+    - IntegerVectorD
+    - Boolean
+  LiteralValue:
+    - Literal
+  
+# Defines parent-child relationships, can use either group or member of the group as the parent and/or child, depending on granularity required
+# If no children found, assumes child is Category node (i.e. message is completed) 
+# NOTE: Although IValues are shown in ATN diagram/formal language to not be traversable in auxiliary value blocks, allow it here 
+# IValues were designed to only be used for entity blocks, but are technically allowed for flexibility, since language semantics are meant to be dynamic
+# ORDER MATTERS: indexing is used to save computation instead of iterating through children looking for a matching LVU
+# The order expected is: IntrinsicEntity, Entity, IntrinsicValue, ValueType
+relationships:
+  Atomic:
+    - AtomicNode
+  Manipulation:
+    - ManipulationAction
+  Movement:
+    - MovementAction
+  Sensing:
+    - SensingAction
+  Computation:
+    - ComputationAction
+  ManipulationAction:
+    - EntityArguments
+  MovementAction:
+    - EntityArguments
+  SensingAction:
+    - EntityArguments
+  ComputationAction:
+    - EntityArguments
+  EntityArguments:
+    - AuxValueArguments
+  AuxValueArguments:
+    - IntrinsicEntity
+    - Entity
+    - IntrinsicValue       
+    - ValueType
+  IntrinsicEntity:
+    - IntrinsicEntity
+    - Entity
+    - IntrinsicValue
+    - ValueType
+  Entity:
+    - IntrinsicValue
+    - ValueType
+  IntrinsicValue:
+    - IntrinsicEntity
+    - Entity
+    - IntrinsicValue
+    - ValueType
+  ValueType:
+    - LiteralValue
+  LiteralValue:
+    - IntrinsicEntity
+    - Entity
+    - IntrinsicValue
+    - ValueType
