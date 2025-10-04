@@ -60,6 +60,7 @@ Further tuning and evaluation on additional agents (including human operators) i
 ```bash
 # Clone repo
 git clone https://github.com/nickalbergo/vision-based-communication.git
+cd vision-based-communication
 
 # Create virtual Python environment inside project directory
 python -m venv .venv
